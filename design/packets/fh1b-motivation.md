@@ -80,6 +80,6 @@ The may-touch row names no `history/` path, so the charter lives here.
 - **Acts.**
   1. This packet. Done: committed first.
   2. The page, the leaving page and the allow file (R1 to R5). Done: §4 lines 1 to 5 read as the table asks. R3's checks changed one sentence: the band's sample line, since a session with no model named runs Opus on its 1M window with a 400K context ceiling, which the band shows in brackets (agentik-session's `plugin/hooks/session.test.ts`, the sd1 tests). The R4 line joins the Status paragraph's last line, so the diff of line 2 adds one line and no blank.
-  3. The check through the gate (R7). Not started.
+  3. The check through the gate (R7). Queued once on this commit's tree, the branch's last; its result reaches the coordinator.
 - **Handover.** decide, owner: the coordinator, consumer: §4 line 1. The brief's acceptance 1 lists five headings, but main's `## The repos` sits between `## A short tour` and `## How they fit`, and acceptance 2 keeps main's page from the tour to its end byte for byte; the page keeps `## The repos`, so line 1 reads six headings.
-- **Exit.** Open.
+- **Exit.** Done: three acts committed, §4 lines 1 to 6 as the table asks; `make check` queued through the gate, the push the coordinator's after the owner's look.
