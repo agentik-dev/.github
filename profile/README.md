@@ -14,7 +14,7 @@ So someone has to watch: type "continue", answer the same prompts, re-explain se
 
 agentik is a set of tools that handle this, so sessions run 24/7 with little involvement:
 
-- **Meter and planned exit (session):** each session sees its context and turns above the prompt. At 80% it writes a short charter (purpose, what is done, what is next) and exits. A launcher starts a fresh session from that charter instead of compacting.
+- **Meter and planned exit (session):** each session sees its context and turns above the prompt. At 80% it warns; at 100% it writes a short charter (purpose, what is done, what is next) and exits. A launcher starts a fresh session from that charter instead of compacting.
 - **Settled things stay settled (decisions):** each decision lives once in `DECISIONS.md`; the rules every session needs are copied into `CLAUDE.md`. Questions for the owner are batched once per session, each with a recommended answer.
 - **Proof before merge (session's gate, relay):** every check goes through one queue, and a branch merges or pushes only on a green result for the exact tree it ran on. relay works through a queue of written tasks, one branch and one session each.
 - **Readable reports (respeak) and one table of everything running (agents).**
@@ -156,4 +156,5 @@ Issues are welcome on each repo, and each repo is MIT-licensed.
 
 agentik is unofficial and not affiliated with Anthropic.
 Claude and Claude Code are Anthropic's products.
+
 [Leaving](https://github.com/agentik-dev/.github/blob/main/profile/leaving.md) says how to take agentik out, and what stays.
