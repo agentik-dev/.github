@@ -5,3 +5,5 @@ profile/README.md: sibling
 design/packets/*.md: sibling
 # The public site names its own public repos, and quotes two command names from a public test.
 site/index.html: sibling,renamed
+# The leaving page names the tools and the six old names it removes.
+profile/leaving.md: sibling,renamed

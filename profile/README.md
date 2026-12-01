@@ -6,9 +6,33 @@
 
 <p align="center"><a href="https://agentik-dev.github.io/">The site</a> · <a href="https://agentik-dev.github.io/agentik-site/">The research behind it</a></p>
 
-agentik is five Claude Code plugins, with their command line tools, for agent work that runs for hours with nobody watching.
-They give each session a budget and a hard stop, and they merge overnight work only when its checks pass.
-You read one report in the morning, and every stopped session leaves a way back in.
+## Why
+
+A Claude Code session has a fixed context window, and the work gets worse as it fills, before it stops. The session cannot see how much room it has left. Auto-compaction then summarizes the conversation and drops detail: what was decided, what was half-done, and why. Usage limits (a rolling few-hour window and a weekly one) can also stop a session mid-step.
+
+So someone has to watch: type "continue", answer the same prompts, re-explain settled decisions in each new session, check whether a helper's "tests pass" is true, and decide when to merge. Work left running overnight has no safe point to merge and no record of where it stopped.
+
+agentik is a set of tools that handle this, so sessions run 24/7 with little involvement:
+
+- **Meter and planned exit (session):** each session sees its context and turns above the prompt. At 80% it warns; at 100% it writes a short charter (purpose, what is done, what is next) and exits. A launcher starts a fresh session from that charter instead of compacting.
+- **Settled things stay settled (decisions):** each decision lives once in `DECISIONS.md`; the rules every session needs are copied into `CLAUDE.md`. Questions for the owner are batched once per session, each with a recommended answer.
+- **Proof before merge (session's gate, relay):** every check goes through one queue, and a branch merges or pushes only on a green result for the exact tree it ran on. relay works through a queue of written tasks, one branch and one session each.
+- **Readable reports (respeak) and one table of everything running (agents).**
+
+Your part shrinks to answering a few questions and reviewing what landed. This is a shared approach more than a product to install.
+
+## Try it
+
+You need Claude Code and macOS with the Command Line Tools (git and Python 3.9 come with them). Setup installs no package.
+
+```sh
+git clone https://github.com/agentik-dev/agentik-commons
+agentik-commons/setup    # shows its plan, asks once, lists every path it writes
+claude                   # in any repo of yours
+```
+
+A line above the prompt now shows the session's budget, such as `session: opus 5.5 · 1M · ctx 4% (400K) · turns 1%`: the model, its window, the share used of the context ceiling in brackets, and the share of turns used.
+If no line shows, type `/session:status` for the same figures.
 
 ## A short tour
 
@@ -132,3 +156,5 @@ Issues are welcome on each repo, and each repo is MIT-licensed.
 
 agentik is unofficial and not affiliated with Anthropic.
 Claude and Claude Code are Anthropic's products.
+
+[Leaving](https://github.com/agentik-dev/.github/blob/main/profile/leaving.md) says how to take agentik out, and what stays.
