@@ -59,7 +59,7 @@ The may-touch row names no `history/` path, so the charter lives here.
   1. This packet. Done: committed first.
   2. R1. Done: `tools/page_check.py` red at the pin on six `make install` lines and the respeak sentence, green after; each section installs by `agentik setup <tool>`, and the commons section keeps the marketplace line as the plugin-only route.
   3. R2. Done: the check red at the pin (no dry run, no `remove --all`), green after; the page leads with the dry run, then `agentik remove --all`, then `## Plugins only`, which keeps the hand lines for a machine whose `agentik` command is gone; `## What stays` is unchanged.
-  4. R3. Next.
-  5. The check through the gate, once, after the last commit.
+  4. R3. Done: the check red at the pin on five lines of `profile/README.md`, green after; `site/` and `profile/context/` held none. The Why section's "running overnight" becomes "running unattended", against fh1b's byte-for-byte motivation, since R3 names `profile/`; the table's "morning report" becomes "run's report" in the same cell.
+  5. The check through the gate, once, after this commit. Next.
 - **Handover.** none yet.
-- **Exit.** open.
+- **Exit.** Done: R1 to R3 committed, §4 lines 1 to 5 as the table asks; `make check` queued through the gate, the push the coordinator's.

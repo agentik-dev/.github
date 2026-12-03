@@ -8,6 +8,7 @@ R1  no page gives `make install` as a route: each tool installs by `agentik setu
     and none says a tool has no command line tool, since each has one.
 R2  the leaving page leads with `agentik remove --all --dry-run`, then `agentik remove --all`,
     both before its first `rm`, and keeps its `## What stays` table.
+R3  no page names unattended work by the clock: no `night`, in any case (a run, unattended).
 """
 from __future__ import annotations
 
@@ -73,7 +74,12 @@ def r2(path: Path, text: list[str]) -> list[tuple[int, str]]:
     return out
 
 
-CHECKS = (r1, r2)
+def r3(path: Path, text: list[str]) -> list[tuple[int, str]]:
+    return [(n, "`night`; say unattended or a run")
+            for n, line in enumerate(text, 1) if "night" in line.lower()]
+
+
+CHECKS = (r1, r2, r3)
 
 
 def main() -> int:

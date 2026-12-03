@@ -10,7 +10,7 @@
 
 A Claude Code session has a fixed context window, and the work gets worse as it fills, before it stops. The session cannot see how much room it has left. Auto-compaction then summarizes the conversation and drops detail: what was decided, what was half-done, and why. Usage limits (a rolling few-hour window and a weekly one) can also stop a session mid-step.
 
-So someone has to watch: type "continue", answer the same prompts, re-explain settled decisions in each new session, check whether a helper's "tests pass" is true, and decide when to merge. Work left running overnight has no safe point to merge and no record of where it stopped.
+So someone has to watch: type "continue", answer the same prompts, re-explain settled decisions in each new session, check whether a helper's "tests pass" is true, and decide when to merge. Work left running unattended has no safe point to merge and no record of where it stopped.
 
 agentik is a set of tools that handle this, so sessions run 24/7 with little involvement:
 
@@ -37,7 +37,7 @@ If no line shows, type `/session:status` for the same figures.
 ## A short tour
 
 You write each task as a packet: a short file that says what to build and how to check it.
-relay works through a queue of packets overnight.
+relay works through a queue of packets unattended.
 Each packet gets its own branch, its own copy of the repo and its own Claude Code session.
 A branch merges only when its checks pass, and nothing is pushed.
 
@@ -87,14 +87,14 @@ How we use it to manage a context window, with figures: [five short primers](htt
 
 ### [agentik-relay](https://github.com/agentik-dev/agentik-relay)
 
-A Go binary, `agentik-relay`, and a plugin, `relay`, that run a queue of packets overnight with no one at the keyboard.
+A Go binary, `agentik-relay`, and a plugin, `relay`, that run a queue of packets with no one at the keyboard.
 Each queue row merges into `main` only when its gate passes, and `agentik relay resume <row>` reopens any row that stopped.
 
 ```sh
 agentik setup relay
 ```
 
-Then run `agentik relay doctor` to check the machine for a night.
+Then run `agentik relay doctor` to check the machine before a run.
 
 ### [agentik-decisions](https://github.com/agentik-dev/agentik-decisions)
 
@@ -136,7 +136,7 @@ Then run `agentik agents doctor` to check the setup.
 | Plugin | Its job | With the others |
 |---|---|---|
 | session | A budget, a hard stop and a charter for each session | Writes one resolved configuration that relay, decisions and respeak read |
-| relay | An overnight queue, one branch per packet, a gated merge | Starts each packet as a `builder` session; renders its morning report through respeak |
+| relay | An unattended queue, one branch per packet, a gated merge | Starts each packet as a `builder` session; renders its run's report through respeak |
 | decisions | One ledger of settled decisions | Renders its open questions through respeak |
 | respeak | A narrative of agent work, in the reader's mode | Takes the session's tone from session |
 | agents | A status view of every agent, and a local model for side work | Its status view lists the sessions that session tracks |
