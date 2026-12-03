@@ -64,7 +64,7 @@ The ground the five tools share; it builds no tool of its own.
 It holds the `agentik` marketplace that every plugin installs from, the `agentik` front door, and the guide the tools follow for names, verbs and exit codes.
 Its `setup`, run in Try it above, installs the front door: `agentik <tool> …` runs `agentik-<tool>`, and `agentik` alone lists the tools it finds.
 
-Each tool below then installs with one line, `agentik setup <tool>`: it adds the marketplace if it is missing, installs the tool's plugin, `<tool>@agentik`, and puts its command in `~/.local/bin`.
+Each tool below then installs with one line, `agentik setup <tool>`: it adds the marketplace if it is missing, installs the tool's plugin, `<tool>@agentik`, and puts its command in `~/.local/bin`. Relay is the one exception: setup installs its plugin, and Go builds its command (see its section).
 Add `--dry-run` to see the plan first; nothing is written.
 To install a plugin alone, without the terminal command, add the marketplace once, then install the plugin:
 
@@ -90,8 +90,11 @@ How we use it to manage a context window, with figures: [five short primers](htt
 A Go binary, `agentik-relay`, and a plugin, `relay`, that run a queue of packets with no one at the keyboard.
 Each queue row merges into `main` only when its gate passes, and `agentik relay resume <row>` reopens any row that stopped.
 
+It needs Go. `agentik setup relay` installs the plugin but not the command, so the second line builds `agentik-relay` into `~/.local/bin` ([relay's install notes](https://github.com/agentik-dev/agentik-relay#install)):
+
 ```sh
 agentik setup relay
+GOBIN="$HOME/.local/bin" go install github.com/agentik-dev/agentik-relay/cmd/agentik-relay@latest
 ```
 
 Then run `agentik relay doctor` to check the machine before a run.

@@ -60,6 +60,9 @@ The may-touch row names no `history/` path, so the charter lives here.
   2. R1. Done: `tools/page_check.py` red at the pin on six `make install` lines and the respeak sentence, green after; each section installs by `agentik setup <tool>`, and the commons section keeps the marketplace line as the plugin-only route.
   3. R2. Done: the check red at the pin (no dry run, no `remove --all`), green after; the page leads with the dry run, then `agentik remove --all`, then `## Plugins only`, which keeps the hand lines for a machine whose `agentik` command is gone; `## What stays` is unchanged.
   4. R3. Done: the check red at the pin on five lines of `profile/README.md`, green after; `site/` and `profile/context/` held none. The Why section's "running overnight" becomes "running unattended", against fh1b's byte-for-byte motivation, since R3 names `profile/`; the table's "morning report" becomes "run's report" in the same cell.
-  5. The check through the gate, once, after this commit. Next.
+  5. The check through the gate, once. Queued, held by load; dropped unrun, so the fix round's check is the one.
+  6. Fix F1 of review 1. Done: `agentik setup relay --dry-run` in a temp HOME with no Go and no relay binary on PATH plans the plugin and notes `agentik-relay: not placed`, linking relay's `#install`. The relay section now says it needs Go and adds the `GOBIN=... go install` line beside `agentik setup relay`; the general setup line names relay as the exception. `page_check` R1 fails a relay section with no `go install` or `#install`: red at `6173aa5`, green after.
+  7. Fix F2 of review 1. Next.
+  8. The check through the gate, once, after the last commit.
 - **Handover.** none yet.
-- **Exit.** Done: R1 to R3 committed, §4 lines 1 to 5 as the table asks; `make check` queued through the gate, the push the coordinator's.
+- **Exit.** Open: fix round 1 in flight.

@@ -5,7 +5,9 @@ Run: tools/page_check.py   write nothing; one line per finding, `path:line: R<n>
                            exit 1 on any finding, else 0 with no output.
 
 R1  no page gives `make install` as a route: each tool installs by `agentik setup <tool>`;
-    and none says a tool has no command line tool, since each has one.
+    and none says a tool has no command line tool, since each has one. The profile's relay
+    section names relay's own install, a `go install` line or its README's `#install`, since
+    setup places no relay command (review 1, F1).
 R2  the leaving page leads with `agentik remove --all --dry-run`, then `agentik remove --all`,
     both before its first `rm`, and keeps its `## What stays` table.
 R3  no page names unattended work by the clock: no `night`, in any case (a run, unattended).
@@ -35,6 +37,23 @@ def lines(path: Path) -> list[str]:
     return path.read_text(encoding="utf-8", errors="replace").splitlines()
 
 
+PROFILE = "profile/README.md"
+RELAY = "### [agentik-relay]"
+
+
+def section(text: list[str], head: str) -> tuple[int, list[str]]:
+    """The 1-based line of the heading that starts with head, and its lines to the next heading."""
+    start = first(text, lambda l: l.startswith(head))
+    if not start:
+        return 0, []
+    body = []
+    for line in text[start:]:
+        if line.startswith(("## ", "### ")):
+            break
+        body.append(line)
+    return start, body
+
+
 def r1(path: Path, text: list[str]) -> list[tuple[int, str]]:
     out = []
     for n, line in enumerate(text, 1):
@@ -42,6 +61,11 @@ def r1(path: Path, text: list[str]) -> list[tuple[int, str]]:
             out.append((n, "`make install` as an install route; use `agentik setup <tool>`"))
         if "no command line tool" in line:
             out.append((n, "says a tool has no command line tool; each has one"))
+    if path.relative_to(ROOT).as_posix() == PROFILE:
+        start, body = section(text, RELAY)
+        if start and not any("go install" in l or "#install" in l for l in body):
+            out.append((start, "the relay section names no `go install` or `#install`; "
+                               "setup places no relay command"))
     return out
 
 
