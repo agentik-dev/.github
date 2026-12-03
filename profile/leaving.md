@@ -6,13 +6,20 @@ Everything out, in a terminal. First see the plan; nothing is written:
 agentik remove --all --dry-run
 ```
 
-Then take it out: every tool and its plugin, the marketplace, the suite, the `agentik` command and its cache. It asks once before it writes.
+Then take it out: every tool's plugin and command, relay's command aside, then the marketplace, the suite, the `agentik` command and its cache. It asks once before it writes.
 
 ```sh
 agentik remove --all
 ```
 
-One tool alone: `agentik remove <plugin>`, such as `agentik remove relay`, takes that plugin and its command.
+Relay's command stays, since Go built it and setup did not place it. These lines take it, and its old `relay` name only where that is a link:
+
+```sh
+rm -f ~/.local/bin/agentik-relay
+if [ -L ~/.local/bin/relay ]; then rm ~/.local/bin/relay; fi
+```
+
+One tool alone: `agentik remove <plugin>`, such as `agentik remove decisions`, takes that plugin and its command; `agentik remove relay` takes relay's plugin, and the two lines above take its command.
 
 One plugin off, for every new session, with nothing removed: `claude plugin disable session@agentik`. `claude plugin enable session@agentik` brings it back.
 

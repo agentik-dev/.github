@@ -9,7 +9,8 @@ R1  no page gives `make install` as a route: each tool installs by `agentik setu
     section names relay's own install, a `go install` line or its README's `#install`, since
     setup places no relay command (review 1, F1).
 R2  the leaving page leads with `agentik remove --all --dry-run`, then `agentik remove --all`,
-    both before its first `rm`, and keeps its `## What stays` table.
+    both before its first `rm`, and keeps its `## What stays` table. After the remove step it
+    names `agentik-relay`, which remove keeps, being go-installed (review 1, F2).
 R3  no page names unattended work by the clock: no `night`, in any case (a run, unattended).
 """
 from __future__ import annotations
@@ -93,6 +94,9 @@ def r2(path: Path, text: list[str]) -> list[tuple[int, str]]:
         out.append((full or 1, "no `agentik remove --all` after its dry run"))
     elif rm and rm < full:
         out.append((rm, "an `rm` before `agentik remove --all`"))
+    if full and not any("agentik-relay" in l for l in text[full:]):
+        out.append((full, "nothing after `agentik remove --all` names `agentik-relay`, "
+                          "which remove keeps"))
     if not first(text, lambda l: l.strip() == "## What stays"):
         out.append((1, "no `## What stays` table"))
     return out

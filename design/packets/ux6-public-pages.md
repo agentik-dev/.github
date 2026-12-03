@@ -62,7 +62,7 @@ The may-touch row names no `history/` path, so the charter lives here.
   4. R3. Done: the check red at the pin on five lines of `profile/README.md`, green after; `site/` and `profile/context/` held none. The Why section's "running overnight" becomes "running unattended", against fh1b's byte-for-byte motivation, since R3 names `profile/`; the table's "morning report" becomes "run's report" in the same cell.
   5. The check through the gate, once. Queued, held by load; dropped unrun, so the fix round's check is the one.
   6. Fix F1 of review 1. Done: `agentik setup relay --dry-run` in a temp HOME with no Go and no relay binary on PATH plans the plugin and notes `agentik-relay: not placed`, linking relay's `#install`. The relay section now says it needs Go and adds the `GOBIN=... go install` line beside `agentik setup relay`; the general setup line names relay as the exception. `page_check` R1 fails a relay section with no `go install` or `#install`: red at `6173aa5`, green after.
-  7. Fix F2 of review 1. Next.
-  8. The check through the gate, once, after the last commit.
-- **Handover.** none yet.
-- **Exit.** Open: fix round 1 in flight.
+  7. Fix F2 of review 1. Done: `agentik remove --all --dry-run` in a temp HOME holding a stand-in `agentik-relay` and a `relay` link lists both as `kept`. The leaving page excepts relay's command from `remove --all` and `remove relay`, and after the remove step gives `rm -f ~/.local/bin/agentik-relay` and a `relay` removal only where it is a link; run in that HOME, the two lines leave the dry run with nothing kept. `page_check` R2 fails a leaving page that never names `agentik-relay` after `agentik remove --all`: red at `6173aa5`, green after.
+  8. The check through the gate, once, after this commit. Next.
+- **Handover.** none.
+- **Exit.** Done: F1 and F2 committed, `page_check` and hygiene green; `make check` queued through the gate, the push the coordinator's.
