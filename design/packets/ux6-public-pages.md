@@ -28,7 +28,7 @@ The review found three faults on the organisation's pages. Each repo section of 
 |---|---|
 | `tools/page_check.py` | stdlib, `/usr/bin/python3`; reads `profile/` and `site/` text files under the repo root, writes nothing; one line per finding, `path:line: R<n>: detail`; exit 1 on any finding, else 0 with no output |
 | `make check` | gains one line, `tools/page_check.py`, after the primers' figures; exit 0 |
-| `profile/leaving.md` | every command it gives is one `agentik help remove` or `claude plugin` lists |
+| `profile/leaving.md` | its `agentik remove` lines are those `agentik help remove` lists; its hand lines are main's, under the plugin-only route, with `rm -f` for a command already gone |
 
 ## 4. Findings that name this row
 
@@ -58,8 +58,8 @@ The may-touch row names no `history/` path, so the charter lives here.
 - **Acts.**
   1. This packet. Done: committed first.
   2. R1. Done: `tools/page_check.py` red at the pin on six `make install` lines and the respeak sentence, green after; each section installs by `agentik setup <tool>`, and the commons section keeps the marketplace line as the plugin-only route.
-  3. R2. Next.
-  4. R3.
+  3. R2. Done: the check red at the pin (no dry run, no `remove --all`), green after; the page leads with the dry run, then `agentik remove --all`, then `## Plugins only`, which keeps the hand lines for a machine whose `agentik` command is gone; `## What stays` is unchanged.
+  4. R3. Next.
   5. The check through the gate, once, after the last commit.
 - **Handover.** none yet.
 - **Exit.** open.

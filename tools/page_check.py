@@ -6,9 +6,12 @@ Run: tools/page_check.py   write nothing; one line per finding, `path:line: R<n>
 
 R1  no page gives `make install` as a route: each tool installs by `agentik setup <tool>`;
     and none says a tool has no command line tool, since each has one.
+R2  the leaving page leads with `agentik remove --all --dry-run`, then `agentik remove --all`,
+    both before its first `rm`, and keeps its `## What stays` table.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -41,7 +44,36 @@ def r1(path: Path, text: list[str]) -> list[tuple[int, str]]:
     return out
 
 
-CHECKS = (r1,)
+LEAVING = "profile/leaving.md"
+RM = re.compile(r"(^|[;&|]\s*|\bdo\s+|\bthen\s+)rm\s")
+
+
+def first(text: list[str], match) -> int:
+    """The 1-based number of the first line that matches, else 0."""
+    return next((n for n, line in enumerate(text, 1) if match(line)), 0)
+
+
+def r2(path: Path, text: list[str]) -> list[tuple[int, str]]:
+    if path.relative_to(ROOT).as_posix() != LEAVING:
+        return []
+    dry = first(text, lambda l: "agentik remove --all --dry-run" in l)
+    full = first(text, lambda l: re.search(r"agentik remove --all(?! --dry-run)", l))
+    rm = first(text, lambda l: RM.search(l.strip()))
+    out = []
+    if not dry:
+        out.append((1, "no `agentik remove --all --dry-run`"))
+    elif rm and rm < dry:
+        out.append((rm, "an `rm` before `agentik remove --all --dry-run`"))
+    if not full or full < dry:
+        out.append((full or 1, "no `agentik remove --all` after its dry run"))
+    elif rm and rm < full:
+        out.append((rm, "an `rm` before `agentik remove --all`"))
+    if not first(text, lambda l: l.strip() == "## What stays"):
+        out.append((1, "no `## What stays` table"))
+    return out
+
+
+CHECKS = (r1, r2)
 
 
 def main() -> int:
