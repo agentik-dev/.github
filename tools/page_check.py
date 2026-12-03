@@ -1,0 +1,61 @@
+#!/usr/bin/python3
+"""The public pages' lines: what profile/ and site/ may say (packet ux6-public-pages).
+
+Run: tools/page_check.py   write nothing; one line per finding, `path:line: R<n>: detail`;
+                           exit 1 on any finding, else 0 with no output.
+
+R1  no page gives `make install` as a route: each tool installs by `agentik setup <tool>`;
+    and none says a tool has no command line tool, since each has one.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = ("profile", "site")
+TEXT = {".md", ".html", ".txt", ".csv"}
+
+
+def pages() -> list[Path]:
+    """Every text file under the public folders, in a stable order."""
+    out = []
+    for top in PAGES:
+        for path in sorted((ROOT / top).rglob("*")):
+            if path.is_file() and path.suffix in TEXT:
+                out.append(path)
+    return out
+
+
+def lines(path: Path) -> list[str]:
+    return path.read_text(encoding="utf-8", errors="replace").splitlines()
+
+
+def r1(path: Path, text: list[str]) -> list[tuple[int, str]]:
+    out = []
+    for n, line in enumerate(text, 1):
+        if "make install" in line:
+            out.append((n, "`make install` as an install route; use `agentik setup <tool>`"))
+        if "no command line tool" in line:
+            out.append((n, "says a tool has no command line tool; each has one"))
+    return out
+
+
+CHECKS = (r1,)
+
+
+def main() -> int:
+    found = []
+    for path in pages():
+        text = lines(path)
+        rel = path.relative_to(ROOT)
+        for check in CHECKS:
+            for n, detail in check(path, text):
+                found.append(f"{rel}:{n}: {check.__name__.upper()}: {detail}")
+    for line in found:
+        print(line)
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -57,8 +57,8 @@ The may-touch row names no `history/` path, so the charter lives here.
 - **Pin.** Branch `ux6-public-pages` off `main` at `b7ac937`.
 - **Acts.**
   1. This packet. Done: committed first.
-  2. R1. Next.
-  3. R2.
+  2. R1. Done: `tools/page_check.py` red at the pin on six `make install` lines and the respeak sentence, green after; each section installs by `agentik setup <tool>`, and the commons section keeps the marketplace line as the plugin-only route.
+  3. R2. Next.
   4. R3.
   5. The check through the gate, once, after the last commit.
 - **Handover.** none yet.

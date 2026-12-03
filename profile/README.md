@@ -62,14 +62,16 @@ agents runs side work, such as a read-only code review, on a local model at no m
 
 The ground the five tools share; it builds no tool of its own.
 It holds the `agentik` marketplace that every plugin installs from, the `agentik` front door, and the guide the tools follow for names, verbs and exit codes.
-Add the marketplace once:
+Its `setup`, run in Try it above, installs the front door: `agentik <tool> …` runs `agentik-<tool>`, and `agentik` alone lists the tools it finds.
+
+Each tool below then installs with one line, `agentik setup <tool>`: it adds the marketplace if it is missing, installs the tool's plugin, `<tool>@agentik`, and puts its command in `~/.local/bin`.
+Add `--dry-run` to see the plan first; nothing is written.
+To install a plugin alone, without the terminal command, add the marketplace once, then install the plugin:
 
 ```sh
 claude plugin marketplace add agentik-dev/agentik-commons
+claude plugin install session@agentik    # or relay, decisions, respeak, agents
 ```
-
-Each command line tool below installs from a clone with `make install`, into `~/.local/bin`, before its plugin, `<plugin>@agentik`.
-`make install` also installs the front door: `agentik <tool> …` runs `agentik-<tool>`, and `agentik` alone lists the tools it finds.
 
 ### [agentik-session](https://github.com/agentik-dev/agentik-session)
 
@@ -77,9 +79,7 @@ A plugin, `session`, and a tool, `agentik-session`, that give each Claude Code s
 Use it so a session winds down at a known point and leaves a record you can read.
 
 ```sh
-git clone https://github.com/agentik-dev/agentik-session.git
-cd agentik-session && make install  # agentik-session; /usr/bin/python3, 3.9 or newer
-claude plugin install session@agentik
+agentik setup session
 ```
 
 Then run `agentik session doctor` to check the setup.
@@ -91,9 +91,7 @@ A Go binary, `agentik-relay`, and a plugin, `relay`, that run a queue of packets
 Each queue row merges into `main` only when its gate passes, and `agentik relay resume <row>` reopens any row that stopped.
 
 ```sh
-git clone https://github.com/agentik-dev/agentik-relay.git
-cd agentik-relay && make install  # agentik-relay; needs Go
-claude plugin install relay@agentik
+agentik setup relay
 ```
 
 Then run `agentik relay doctor` to check the machine for a night.
@@ -104,9 +102,7 @@ A plugin, `decisions`, and a tool, `agentik-decisions`, that keep a repository's
 Use it so every session finds the rules it must follow without reading a long file whole.
 
 ```sh
-git clone https://github.com/agentik-dev/agentik-decisions.git
-cd agentik-decisions && make install  # agentik-decisions and the agentik front door
-claude plugin install decisions@agentik
+agentik setup decisions
 ```
 
 Then run `agentik decisions doctor` to check the setup.
@@ -117,10 +113,10 @@ A plugin, `respeak`, where each person reads a narrative of the agents' work wri
 Use it to read your agents' work in `eli5`, `bluf` or `technical` mode without learning their dialect.
 
 ```sh
-claude plugin install respeak@agentik
+agentik setup respeak
 ```
 
-It has no command line tool yet; it needs Claude Code 2.1.196 or newer and a python3 with PyYAML.
+It needs Claude Code 2.1.196 or newer and a python3 with PyYAML; setup warns when no python3 it finds has PyYAML.
 It needs no setup per project, and it ships no hooks: nothing runs until you call `/respeak:respeak`.
 
 ### [agentik-agents](https://github.com/agentik-dev/agentik-agents)
@@ -129,9 +125,7 @@ A tool, `agentik-agents`, and a plugin, `agents`, that show what every agent is 
 Use it to see every seat, helper and local agent in one view, and to run side work at no marginal cost.
 
 ```sh
-git clone https://github.com/agentik-dev/agentik-agents.git
-cd agentik-agents && make install  # agentik-agents and its tools
-claude plugin install agents@agentik
+agentik setup agents
 ```
 
 The local lane needs Ollama and a local model, and `agentik agents route --check` names whatever is missing.
