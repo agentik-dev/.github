@@ -26,8 +26,8 @@ Your part shrinks to answering a few questions and reviewing what landed. This i
 You need Claude Code and macOS with the Command Line Tools (git and Python 3.9 come with them). Setup installs no package.
 
 ```sh
-git clone https://github.com/agentik-dev/agentik-commons
-agentik-commons/setup    # shows its plan, asks once, lists every path it writes
+git clone https://github.com/agentik-dev/agentik-harness
+agentik-harness/setup    # shows its plan, asks once, lists every path it writes
 claude                   # in any repo of yours
 ```
 
@@ -62,7 +62,7 @@ agents runs side work, such as a read-only code review, on a local model at no m
 
 The ground the five tools share; it builds no tool of its own.
 It holds the `agentik` marketplace that every plugin installs from, the `agentik` front door, and the guide the tools follow for names, verbs and exit codes.
-Its `setup`, run in Try it above, installs the front door: `agentik <tool> …` runs `agentik-<tool>`, and `agentik` alone lists the tools it finds.
+The `setup` of [agentik-harness](https://github.com/agentik-dev/agentik-harness), run in Try it above, installs the front door: `agentik <tool> …` runs `agentik-<tool>`, and `agentik` alone lists the tools it finds.
 
 Each tool below then installs with one line, `agentik setup <tool>`: it adds the marketplace if it is missing, installs the tool's plugin, `<tool>@agentik`, and puts its command in `~/.local/bin`. Relay is the one exception: setup installs its plugin, and Go builds its command (see its section).
 Add `--dry-run` to see the plan first; nothing is written.
